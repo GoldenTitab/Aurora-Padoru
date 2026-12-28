@@ -6,12 +6,12 @@ import sys
 import time
 
 FPS = 24
-SPIN_SPEED = 0.4
+SPIN_SPEED = 0.8
 TILT = 0.28
 CAM_DIST = 4.0
 TREE_R = 0.42
 TIERS = 5
-NUM_ORNAMENTS = 80
+NUM_ORNAMENTS = 45
 GARLAND_TURNS = 4.5
 MESSAGE = "AURORA \u2022 CODE \u2022 WINTER"
 
@@ -251,4 +251,5 @@ def main():
         print("Merry Christmas!")
 
 
-main()
+if __name__ == "__main__":
+    main()

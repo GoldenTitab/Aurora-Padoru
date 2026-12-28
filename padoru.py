@@ -2,8 +2,8 @@
 # Padoru terminal animation v2 - higher quality, girl only, transparent background.
 # Half-block truecolor, box-averaged sampling; transparent cells are plain spaces,
 # so a transparent terminal shows the wallpaper/video behind her.
-# Usage: python3 padoru.py [--width N] [--fps N] [--ascii] [--text] [--sound] [--once]
-import sys, os, time, zlib, base64, shutil, subprocess
+# Usage: python3 padoru.py [--width N] [--fps N] [--ascii] [--text] [--once]
+import sys, os, time, zlib, base64, shutil
 W,H,NF=160,186,98
 DATA="""eNrsXSm4nMwSRSKRSCQSiUQikUgkEolEIpFIJBKJRCKRSCQSOa5fnepupmfuzF3yJy83yZCvwmx3FjicWroWy3ptr+21vbbX9tpe
 22t7ba/ttb221/baXttre22v7bXpLUkSKwxLKfSvVDLSc/dSsujX0D/6m7IsXwfxtf0Q3oCfn7G9cPjanmKjlNgARhL6d79FWZ6l
@@ -30499,12 +30499,6 @@ def main():
     args=sys.argv[1:]
     def opt(name,default): return int(args[args.index(name)+1]) if name in args else default
     fps=opt("--fps",24); width=opt("--width",0); ascii_mode="--ascii" in args; once="--once" in args
-    snd=None
-    if "--sound" in args:
-        mp3=os.path.join(os.path.dirname(os.path.abspath(__file__)),"padoru.mp3")
-        for cmd in (["ffplay","-nodisp","-autoexit","-loglevel","quiet","-loop","0",mp3],["mpv","--no-video","--loop=inf",mp3]):
-            if shutil.which(cmd[0]) and os.path.exists(mp3):
-                snd=subprocess.Popen(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); break
     sys.stdout.write("\x1b[?25l\x1b[2J")
     try:
         f=0
@@ -30519,6 +30513,5 @@ def main():
             f%=NF; time.sleep(max(0,1.0/fps-(time.time()-t0)))
     except KeyboardInterrupt: pass
     finally:
-        if snd: snd.terminate()
         sys.stdout.write("\x1b[0m\x1b[?25h\n")
 if __name__=="__main__": main()
